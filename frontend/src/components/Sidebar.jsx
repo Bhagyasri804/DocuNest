@@ -96,10 +96,13 @@ export function Sidebar({ currentView, setCurrentView, user, onOpenUpload, isOpe
             const isActive = currentView === item.id;
             return (
               <button
-                key={item.id}
-                className={`sidebar-nav-item ${isActive ? "active" : ""}`}
-                onClick={() => handleNavClick(item.id)}
-              >
+  key={item.id}
+  type="button"
+  className={`sidebar-nav-item ${isActive ? "active" : ""}`}
+  onClick={() => handleNavClick(item.id)}
+  aria-current={isActive ? "page" : undefined}
+  aria-label={`${item.label}${item.count > 0 ? `, ${item.count} pending` : ""}`}
+>
                 <Icon size={18} />
                 <span style={{ flex: 1 }}>{item.label}</span>
                 {item.count > 0 && (
