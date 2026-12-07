@@ -2409,13 +2409,24 @@ body {
 }
 
 @media (max-width: 480px) {
-  .documents-grid {
+      .documents-grid {
     grid-template-columns: 1fr;
     gap: 14px;
-      .app-navbar {
+  }
+
+  .app-navbar {
     height: 60px;
     padding: 0 12px;
     gap: 8px;
+  }
+
+  /* Sidebar alignment for small mobile screens */
+  .app-sidebar {
+    top: 60px;
+  }
+
+  .sidebar-mobile-overlay {
+    top: 60px;
   }
 
   .navbar-left {
