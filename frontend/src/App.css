@@ -2345,6 +2345,49 @@ body {
   .documents-grid {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
     gap: 16px;
+      /* Mobile Navbar Improvements */
+  .app-navbar {
+    padding: 0 18px;
+    gap: 12px;
+  }
+
+  .navbar-left {
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .navbar-brand {
+    gap: 8px;
+  }
+
+  .brand-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-text {
+    font-size: 1.1rem;
+  }
+
+  .navbar-user-section {
+    gap: 8px;
+  }
+
+  .navbar-user-profile {
+    gap: 7px;
+    padding: 4px;
+  }
+
+  .user-name {
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .btn-logout {
+    padding: 7px 9px;
+  }
   }
 
   .document-card {
@@ -2369,6 +2412,57 @@ body {
   .documents-grid {
     grid-template-columns: 1fr;
     gap: 14px;
+      .app-navbar {
+    height: 60px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .navbar-left {
+    gap: 8px;
+  }
+
+  .navbar-menu-btn {
+    min-width: 34px;
+    min-height: 34px;
+  }
+
+  .brand-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-text {
+    font-size: 1rem;
+  }
+
+  .navbar-user-section {
+    gap: 6px;
+  }
+
+  .user-info-text {
+    display: none;
+  }
+
+  .navbar-user-profile {
+    padding: 3px;
+  }
+
+  .user-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .btn-logout {
+    width: 34px;
+    height: 34px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .logout-text {
+    display: none;
+  }
   }
 
   .document-card {
