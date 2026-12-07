@@ -915,11 +915,24 @@ body {
 }
 
 .doc-tag {
-  font-size: 0.725rem;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 500;
   color: #2563eb;
-  background-color: #eff6ff;
-  padding: 2px 6px;
-  border-radius: 4px;
+background-color: #eff6ff;
+  border: 1px solid var(--primary-border);
+  padding: 4px 10px;
+  border-radius: 20px;
+  line-height: 1.4;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.doc-tag:hover {
+  background-color: var(--primary-light);
+  border-color: #2563eb;
+  transform: translateY(-1px);
 }
 
 .doc-meta-info {
