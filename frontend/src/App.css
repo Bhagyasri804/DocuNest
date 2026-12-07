@@ -1851,6 +1851,47 @@ body {
   margin-bottom: 18px;
 }
 
+
+/* Form validation success message */
+.auth-success-alert {
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+/* Smooth validation message appearance */
+.auth-error-alert,
+.auth-success-alert {
+  line-height: 1.5;
+  animation: validation-alert-appear 180ms ease-out;
+}
+
+@keyframes validation-alert-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-error-alert,
+  .auth-success-alert {
+    animation: none;
+  }
+}
+
 .password-checklist {
   display: flex;
   flex-direction: column;
