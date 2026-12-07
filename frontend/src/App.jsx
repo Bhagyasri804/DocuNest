@@ -91,6 +91,7 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  const [totalItems, setTotalItems] = useState(0);
   const [sortOrder, setSortOrder] = useState("newest");
 
   const sortedDocuments = useMemo(() => {
@@ -98,6 +99,7 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
       .map((document, index) => ({
         document,
         index,
+
         timestamp: Date.parse(document.created_at),
       }))
       .sort((a, b) => {
@@ -204,6 +206,7 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
       setDocuments(res.data || []);
       setCurrentPage(res.currentPage || 1);
       setTotalPages(res.totalPages || 1);
+      setTotalItems(res.totalItems || 0);
     } catch (err) {
       showError(err.message || "Failed to load documents.");
     } finally {
@@ -462,10 +465,12 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
                   </div>
 
                   <Pagination
-                    currentPage={currentPage}
-                    totalPages={totalPages}
-                    onPageChange={(page) => setCurrentPage(page)}
-                  />
+  currentPage={currentPage}
+  totalPages={totalPages}
+  totalItems={totalItems}
+  pageSize={12}
+  onPageChange={(page) => setCurrentPage(page)}
+/>
                 </>
               )}
             </div>
@@ -570,10 +575,12 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
                   </div>
 
                   <Pagination
-                    currentPage={currentPage}
-                    totalPages={totalPages}
-                    onPageChange={(page) => setCurrentPage(page)}
-                  />
+  currentPage={currentPage}
+  totalPages={totalPages}
+  totalItems={totalItems}
+  pageSize={12}
+  onPageChange={(page) => setCurrentPage(page)}
+/>
                 </>
               )}
             </div>
