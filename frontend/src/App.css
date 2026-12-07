@@ -850,7 +850,15 @@ body {
   outline: 2px solid #f59e0b;
   outline-offset: 3px;
 }
-
+/* Accessible keyboard focus for document card actions */
+.document-card .doc-card-footer button:focus-visible,
+.document-card .doc-title-copy:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+  position: relative;
+  z-index: 2;
+}
 .btn-favorite.is-favorite {
   background-color: #fffbeb;
 }
