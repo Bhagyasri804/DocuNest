@@ -118,8 +118,16 @@ export function DocumentCard({
         )}
 
         {doc.tags && doc.tags.length > 0 && (
-          <div className="doc-tags-list">
-                    <div className="doc-meta-info">
+  <div className="doc-tags-list">
+    {doc.tags.map((tag, index) => (
+      <span key={index} className="doc-tag">
+        #{tag}
+      </span>
+    ))}
+  </div>
+)}
+
+<div className="doc-meta-info">
           <div className="meta-item" title="File Size">
             <HardDrive size={14} />
             <span>Size: {formatBytes(doc.file_size)}</span>
