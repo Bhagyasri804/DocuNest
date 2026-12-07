@@ -119,29 +119,29 @@ export function DocumentCard({
 
         {doc.tags && doc.tags.length > 0 && (
           <div className="doc-tags-list">
-            {doc.tags.map((tag, i) => (
-              <span key={i} className="doc-tag">#{tag}</span>
-            ))}
-          </div>
-        )}
-
-        <div className="doc-meta-info">
+                    <div className="doc-meta-info">
           <div className="meta-item" title="File Size">
             <HardDrive size={14} />
-            <span>{formatBytes(doc.file_size)}</span>
+            <span>Size: {formatBytes(doc.file_size)}</span>
           </div>
+
+          <div className="meta-item" title="Created Date">
+            <Calendar size={14} />
+            <span>Created: {formatDate(doc.created_at)}</span>
+          </div>
+
           <div className="meta-item" title="Updated Date">
             <Calendar size={14} />
-            <span>{formatDate(doc.updated_at || doc.created_at)}</span>
+            <span>Updated: {formatDate(doc.updated_at || doc.created_at)}</span>
           </div>
+
           {doc.owner_name && (
             <div className="meta-item" title="Owner">
               <User size={14} />
-              <span>{isOwner ? "You" : doc.owner_name}</span>
+              <span>Owner: {isOwner ? "You" : doc.owner_name}</span>
             </div>
           )}
         </div>
-      </div>
 
       <div className="doc-card-footer">
         <div className="doc-actions-left">

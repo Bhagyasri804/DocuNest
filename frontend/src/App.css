@@ -917,18 +917,27 @@ body {
 .doc-meta-info {
   display: flex;
   align-items: center;
-  gap: 12px;
-  color: #94a3b8;
-  font-size: 0.8rem;
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid #f1f5f9;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  color: #64748b;
+  font-size: 0.78rem;
+  margin-top: 12px;
+  padding: 12px 0 4px;
+  border-top: 1px solid var(--border-color);
 }
 
 .meta-item {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
+  min-width: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.meta-item svg {
+  flex-shrink: 0;
+  color: #94a3b8;
 }
 
 .doc-card-footer {
