@@ -91,7 +91,9 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  const [totalItems, setTotalItems] = useState(0);
   const [sortOrder, setSortOrder] = useState("newest");
+
 
   const sortedDocuments = useMemo(() => {
     return documents
@@ -101,12 +103,25 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
         timestamp: Date.parse(document.created_at),
       }))
       .sort((a, b) => {
+        if (sortOrder === "name-asc") {
+          const nameA = (a.document.title || "").toLowerCase();
+          const nameB = (b.document.title || "").toLowerCase();
+          return nameA.localeCompare(nameB);
+        }
+
+        if (sortOrder === "name-desc") {
+          const nameA = (a.document.title || "").toLowerCase();
+          const nameB = (b.document.title || "").toLowerCase();
+          return nameB.localeCompare(nameA);
+        }
+
         const aHasValidDate = Number.isFinite(a.timestamp);
         const bHasValidDate = Number.isFinite(b.timestamp);
 
         if (aHasValidDate !== bHasValidDate) {
           return aHasValidDate ? -1 : 1;
         }
+
         if (!aHasValidDate || a.timestamp === b.timestamp) {
           return a.index - b.index;
         }
@@ -118,10 +133,6 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
       .map(({ document }) => document);
   }, [documents, sortOrder]);
 
-  // Modals state
-  const [uploadOpen, setUploadOpen] = useState(false);
-  const [categoriesOpen, setCategoriesOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
 
   // Approval modal state
   const [approvalModalDoc, setApprovalModalDoc] = useState(null);
@@ -204,6 +215,7 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
       setDocuments(res.data || []);
       setCurrentPage(res.currentPage || 1);
       setTotalPages(res.totalPages || 1);
+      setTotalItems(res.totalItems || 0);
     } catch (err) {
       showError(err.message || "Failed to load documents.");
     } finally {
@@ -398,7 +410,9 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
                     onChange={(e) => setSortOrder(e.target.value)}
                   >
                     <option value="newest">Newest First</option>
-                    <option value="oldest">Oldest First</option>
+<option value="oldest">Oldest First</option>
+<option value="name-asc">Name A–Z</option>
+<option value="name-desc">Name Z–A</option>
                   </select>
                 </div>
 
@@ -493,10 +507,12 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
                   </div>
 
                   <Pagination
-                    currentPage={currentPage}
-                    totalPages={totalPages}
-                    onPageChange={(page) => setCurrentPage(page)}
-                  />
+  currentPage={currentPage}
+  totalPages={totalPages}
+  totalItems={totalItems}
+  pageSize={12}
+  onPageChange={(page) => setCurrentPage(page)}
+/>
                 </>
               )}
             </div>
@@ -601,10 +617,12 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
                   </div>
 
                   <Pagination
-                    currentPage={currentPage}
-                    totalPages={totalPages}
-                    onPageChange={(page) => setCurrentPage(page)}
-                  />
+  currentPage={currentPage}
+  totalPages={totalPages}
+  totalItems={totalItems}
+  pageSize={12}
+  onPageChange={(page) => setCurrentPage(page)}
+/>
                 </>
               )}
             </div>

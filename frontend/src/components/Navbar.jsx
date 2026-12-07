@@ -1,3 +1,4 @@
+
 import { FolderOpen, LogOut, Menu, X } from "./icons";
 import { getUserInitials } from "../utils/userInitials";
 
@@ -26,21 +27,29 @@ export function Navbar({ user, onLogout, onOpenProfile, onToggleSidebar, isSideb
         >
           {isSidebarOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
+
         <div className="navbar-brand">
           <div className="brand-icon">
             <FolderOpen size={22} color="#ffffff" />
           </div>
-          <span className="brand-text">Docu<span className="brand-accent">Nest</span></span>
+          <span className="brand-text">
+            Docu<span className="brand-accent">Nest</span>
+          </span>
         </div>
       </div>
 
       <div className="navbar-right">
         {user && (
           <div className="navbar-user-section">
-            <button className="navbar-user-profile" onClick={onOpenProfile} title="Account Settings">
+            <button
+              className="navbar-user-profile"
+              onClick={onOpenProfile}
+              title="Account Settings"
+            >
               <div className="user-avatar">
                 {getUserInitials(user.name)}
               </div>
+
               <div className="user-info-text">
                 <span className="user-name">{user.name}</span>
                 <span className={`role-badge ${getRoleBadgeClass(user.role)}`}>
@@ -49,7 +58,11 @@ export function Navbar({ user, onLogout, onOpenProfile, onToggleSidebar, isSideb
               </div>
             </button>
 
-            <button className="btn-logout" onClick={onLogout} title="Sign out">
+            <button
+              className="btn-logout"
+              onClick={onLogout}
+              title="Sign out"
+            >
               <LogOut size={18} />
               <span className="logout-text">Sign Out</span>
             </button>
