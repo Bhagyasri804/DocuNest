@@ -2349,3 +2349,153 @@ body {
     transform: none;
   }
 }
+
+/* Document Search & Filter Improvements */
+.dashboard-filter-card {
+  gap: 14px;
+  align-items: center;
+}
+
+.dashboard-filter-card .search-input-wrap {
+  flex: 2 1 320px;
+  min-width: min(100%, 260px);
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: #f8fafc;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.dashboard-filter-card .search-input-wrap:focus-within {
+  border-color: var(--primary);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.dashboard-filter-card .search-input-wrap input {
+  min-width: 0;
+  min-height: 26px;
+}
+
+.dashboard-filter-card .search-input-wrap input::placeholder {
+  color: #94a3b8;
+}
+
+.dashboard-filter-card .filter-select-wrap {
+  flex: 0 1 auto;
+  gap: 10px;
+  min-height: 40px;
+}
+
+.dashboard-filter-card .form-select {
+  min-width: 140px;
+  min-height: 40px;
+  border-radius: var(--radius-md);
+}
+
+.dashboard-filter-card .category-chips-row {
+  flex: 1 1 100%;
+  min-width: 0;
+  gap: 10px;
+  padding: 4px 2px 8px;
+  scrollbar-width: thin;
+}
+
+.dashboard-filter-card .cat-chip {
+  min-height: 36px;
+  padding: 7px 14px;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease, transform 0.2s ease;
+}
+
+.dashboard-filter-card .cat-chip:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.dashboard-filter-card .cat-chip:hover {
+  transform: translateY(-1px);
+}
+
+.dashboard-filter-card .search-clear-btn {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (max-width: 768px) {
+  .dashboard-filter-card {
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .dashboard-filter-card .search-input-wrap {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .dashboard-filter-card .filter-select-wrap {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+
+  .dashboard-filter-card .form-select {
+    flex: 1;
+    max-width: 220px;
+  }
+
+  .dashboard-filter-card .category-chips-row {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-filter-card {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .dashboard-filter-card .search-input-wrap {
+    min-width: 0;
+    padding: 8px 10px;
+  }
+
+  .dashboard-filter-card .search-input-wrap input {
+    font-size: 0.85rem;
+  }
+
+  .dashboard-filter-card .filter-select-wrap {
+    gap: 8px;
+  }
+
+  .dashboard-filter-card .filter-label {
+    font-size: 0.8rem;
+  }
+
+  .dashboard-filter-card .form-select {
+    min-width: 0;
+    max-width: none;
+  }
+
+  .dashboard-filter-card .cat-chip {
+    min-height: 34px;
+    padding: 6px 11px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-filter-card .search-input-wrap,
+  .dashboard-filter-card .search-clear-btn,
+  .dashboard-filter-card .cat-chip {
+    transition: none;
+  }
+
+  .dashboard-filter-card .cat-chip:hover {
+    transform: none;
+  }
+}
