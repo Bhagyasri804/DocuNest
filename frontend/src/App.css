@@ -2800,3 +2800,22 @@ background-color: #eff6ff;
     transform: none;
   }
 }
+/* Document Card Keyboard Focus Visibility */
+.doc-card button:focus-visible,
+.doc-card a:focus-visible,
+.doc-card input:focus-visible,
+.doc-card select:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+    border-radius: 5px;
+    z-index: 2;
+}
+
+.doc-card button:focus:not(:focus-visible),
+.doc-card a:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.doc-card:focus-within {
+    transition: box-shadow 0.2s ease;
+}
