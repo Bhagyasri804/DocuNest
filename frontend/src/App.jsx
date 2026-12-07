@@ -1,14 +1,14 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import "./App.css";
-import { 
-  Search, 
-  FolderOpen, 
-  FileText, 
-  Share2, 
-  History, 
-  Plus, 
-  Star, 
-  Filter, 
+import {
+  Search,
+  FolderOpen,
+  FileText,
+  Share2,
+  History,
+  Plus,
+  Star,
+  Filter,
   AlertTriangle,
   Clock,
   FileCheck,
@@ -76,7 +76,7 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
     window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
     return () => window.removeEventListener("scroll", updateBackToTopVisibility);
   }, []);
-  
+
   // Data state
   const [documents, setDocuments] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -84,7 +84,7 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
   const [expiringDocs, setExpiringDocs] = useState([]);
   const [pendingApprovalsCount, setPendingApprovalsCount] = useState(0);
   const [loading, setLoading] = useState(true);
-  
+
   // Search & Filters
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -94,21 +94,34 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
   const [totalItems, setTotalItems] = useState(0);
   const [sortOrder, setSortOrder] = useState("newest");
 
+
   const sortedDocuments = useMemo(() => {
     return documents
       .map((document, index) => ({
         document,
         index,
-
         timestamp: Date.parse(document.created_at),
       }))
       .sort((a, b) => {
+        if (sortOrder === "name-asc") {
+          const nameA = (a.document.title || "").toLowerCase();
+          const nameB = (b.document.title || "").toLowerCase();
+          return nameA.localeCompare(nameB);
+        }
+
+        if (sortOrder === "name-desc") {
+          const nameA = (a.document.title || "").toLowerCase();
+          const nameB = (b.document.title || "").toLowerCase();
+          return nameB.localeCompare(nameA);
+        }
+
         const aHasValidDate = Number.isFinite(a.timestamp);
         const bHasValidDate = Number.isFinite(b.timestamp);
 
         if (aHasValidDate !== bHasValidDate) {
           return aHasValidDate ? -1 : 1;
         }
+
         if (!aHasValidDate || a.timestamp === b.timestamp) {
           return a.index - b.index;
         }
@@ -120,11 +133,7 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
       .map(({ document }) => document);
   }, [documents, sortOrder]);
 
-  // Modals state
-  const [uploadOpen, setUploadOpen] = useState(false);
-  const [categoriesOpen, setCategoriesOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
-  
+
   // Approval modal state
   const [approvalModalDoc, setApprovalModalDoc] = useState(null);
   const [approvalModalMode, setApprovalModalMode] = useState("submit"); // "submit" | "review"
@@ -401,7 +410,9 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
                     onChange={(e) => setSortOrder(e.target.value)}
                   >
                     <option value="newest">Newest First</option>
-                    <option value="oldest">Oldest First</option>
+<option value="oldest">Oldest First</option>
+<option value="name-asc">Name A–Z</option>
+<option value="name-desc">Name Z–A</option>
                   </select>
                 </div>
 
