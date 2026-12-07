@@ -421,9 +421,26 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
                     className={`cat-chip ${selectedCategory === "All" ? "active" : ""}`}
                     onClick={() => { setSelectedCategory("All"); setCurrentPage(1); }}
                   >
-                    All
-                  </button>
-                  {categories.map((c) => (
+                     </button>
+{categories.length > 0 ? (
+  categories.map((c) => (
+    <button
+      key={c.id || c.name}
+      className={`cat-chip ${selectedCategory === c.name ? "active" : ""}`}
+      onClick={() => {
+        setSelectedCategory(c.name);
+        setCurrentPage(1);
+      }}
+    >
+      {c.name}
+    </button>
+  ))
+) : (
+  <span className="category-empty-message">
+    No categories available
+  </span>
+)}
+
                     <button
                       key={c.id || c.name}
                       className={`cat-chip ${selectedCategory === c.name ? "active" : ""}`}
@@ -431,6 +448,7 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
                     >
                       {c.name}
                     </button>
+
                   ))}
                   <button
                     className={`cat-chip cat-fav-chip ${onlyFavorites ? "active" : ""}`}
@@ -446,13 +464,26 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
                 <div style={{ padding: 60, textAlign: "center", color: "#64748b" }}>Loading documents...</div>
               ) : documents.length === 0 ? (
                 <div className="empty-state-card">
-                  <FolderOpen size={48} color="#94a3b8" />
-                  <h3>No Documents Found</h3>
-                  <p>Upload a new file or adjust your search filters to find documents.</p>
-                  <button className="btn btn-primary" onClick={() => setUploadOpen(true)}>
-                    <Plus size={16} /> Upload First Document
-                  </button>
-                </div>
+  <div className="empty-state-icon">
+    <Search size={28} />
+  </div>
+  <h3>No Search Results</h3>
+  <p>
+    We couldn't find any documents matching your search or selected filters.
+    Try a different keyword or clear your filters.
+  </p>
+  <button
+    className="btn btn-secondary"
+    onClick={() => {
+      setSearchQuery("");
+      setSelectedCategory("All");
+      setOnlyFavorites(false);
+      setCurrentPage(1);
+    }}
+  >
+    Clear Search & Filters
+  </button>
+</div>
               ) : (
                 <>
                   <div className="documents-grid">
