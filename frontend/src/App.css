@@ -736,28 +736,39 @@ body {
    DOCUMENT CARDS & GRID
    ========================================================================== */
 
+
 .documents-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 22px;
+  align-items: stretch;
 }
 
 .document-card {
+  min-width: 0;
+  min-height: 260px;
+  height: 100%;
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  padding: 18px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   box-shadow: var(--shadow-sm);
 }
 
 .document-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-md);
   border-color: var(--primary-border);
 }
+
+.document-card:focus-within {
+  outline: 2px solid var(--primary-border);
+  outline-offset: 3px;
+}
+
 
 .doc-card-header {
   display: flex;
@@ -836,11 +847,9 @@ body {
 .doc-title-text {
   min-width: 0;
   flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
 }
-
 .doc-title-copy {
   flex-shrink: 0;
   padding: 4px;
@@ -2288,4 +2297,55 @@ body {
 .decision-reason {
   margin: 4px 0 0 0;
   line-height: 1.4;
+}
+/* Document Card Responsive Improvements */
+@media (max-width: 768px) {
+  .documents-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 16px;
+  }
+
+  .document-card {
+    padding: 16px;
+  }
+
+  .doc-card-header {
+    flex-wrap: wrap;
+  }
+
+  .doc-badges {
+    flex-wrap: wrap;
+  }
+
+  .doc-meta-info {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .documents-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .document-card {
+    min-height: 220px;
+    padding: 14px;
+  }
+
+  .doc-card-footer {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .document-card {
+    transition: none;
+  }
+
+  .document-card:hover {
+    transform: none;
+  }
 }
