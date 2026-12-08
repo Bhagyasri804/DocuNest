@@ -9,6 +9,7 @@ const { successResponse } = require("../utils/apiResponse");
 const { authenticateToken } = require("../middleware/authMiddleware");
 const { logAudit, logActivity } = require("../utils/auditLogger");
 
+const { requireDocumentAccess } = require("../utils/documentAccess");
 const router = express.Router();
 router.use(authenticateToken);
 
@@ -42,6 +43,7 @@ async function canEditDocument(documentId, user) {
 router.get("/:id", async (req, res, next) => {
     try {
         const documentId = Number(req.params.id);
+        await requireDocumentAccess(documentId, req.user);
         const [versions] = await pool.query(`
             SELECT dv.*, u.name as uploader_name, u.email as uploader_email
             FROM document_versions dv
@@ -148,6 +150,7 @@ router.get("/:id/:versionId/download", async (req, res, next) => {
     try {
         const documentId = Number(req.params.id);
         const versionId = Number(req.params.versionId);
+        await requireDocumentAccess(documentId, req.user, ["OWNER", "ADMIN", "DOWNLOAD", "EDIT"]);
 
         const [rows] = await pool.query(
             "SELECT file_name, original_file_name, mime_type FROM document_versions WHERE id = ? AND document_id = ?",
