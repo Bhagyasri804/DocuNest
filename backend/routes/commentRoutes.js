@@ -49,7 +49,7 @@ router.post("/:id", async (req, res, next) => {
         const documentId = Number(req.params.id);
         const { comment, parent_id } = req.body;
 
-        if (!comment || !comment.trim()) {
+        if (typeof comment !== "string" || !comment.trim() || comment.trim().length > 5000) {
             return next(new AppError("Comment text cannot be empty.", 400));
         }
 
@@ -84,7 +84,7 @@ router.put("/:id/:commentId", async (req, res, next) => {
         const commentId = Number(req.params.commentId);
         const { comment } = req.body;
 
-        if (!comment || !comment.trim()) {
+        if (typeof comment !== "string" || !comment.trim() || comment.trim().length > 5000) {
             return next(new AppError("Comment text cannot be empty.", 400));
         }
 

@@ -156,7 +156,7 @@ router.post("/:id/reject", authorizeRoles("MANAGER", "ADMIN"), async (req, res, 
         const documentId = Number(req.params.id);
         const { rejection_reason } = req.body;
 
-        if (!rejection_reason || !rejection_reason.trim()) {
+        if (typeof rejection_reason !== "string" || !rejection_reason.trim() || rejection_reason.trim().length > 2000) {
             return next(new AppError("A rejection reason is required when rejecting a document.", 400));
         }
 

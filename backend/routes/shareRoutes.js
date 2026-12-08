@@ -79,7 +79,7 @@ router.post("/:id", async (req, res, next) => {
         if (target_user_id) {
             const [u] = await pool.query("SELECT id, name, email FROM users WHERE id = ?", [target_user_id]);
             if (u.length > 0) targetUser = u[0];
-        } else if (target_email && target_email.trim()) {
+        } else if (typeof target_email === "string" && target_email.trim()) {
             const [u] = await pool.query("SELECT id, name, email FROM users WHERE email = ?", [target_email.trim().toLowerCase()]);
             if (u.length > 0) targetUser = u[0];
         }
