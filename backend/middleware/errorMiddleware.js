@@ -12,6 +12,9 @@ const MYSQL_CONFLICT_ERROR_CODES = new Set([
 ]);
 
 function getErrorDetails(error) {
+    if (error.type === "entity.parse.failed") return { statusCode: 400, message: "Invalid JSON request body." };
+    if (error.type === "entity.too.large" || error.code === "LIMIT_FILE_SIZE") return { statusCode: 413, message: "Request or file is too large." };
+    if (error.name === "MulterError") return { statusCode: 400, message: "Invalid file upload." };
     if (MYSQL_CONNECTION_ERROR_CODES.has(error.code)) {
         return { statusCode: 503, message: "Database service is unavailable." };
     }

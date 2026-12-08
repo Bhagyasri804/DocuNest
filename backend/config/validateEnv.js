@@ -28,6 +28,10 @@ function validateEnv(env = process.env) {
         }
     }
 
+    if (typeof env.JWT_SECRET === "string" && (env.JWT_SECRET.length < 32 || env.JWT_SECRET === "replace_with_a_long_random_secret")) {
+        errors.push("JWT_SECRET must be a unique secret of at least 32 characters.");
+    }
+
     if (errors.length > 0) {
         throw new Error(`Invalid environment configuration:\n- ${errors.join("\n- ")}`);
     }

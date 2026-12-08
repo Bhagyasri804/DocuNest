@@ -10,4 +10,14 @@ router.get("/", (req, res) => {
     });
 });
 
+router.get("/ready", async (req, res) => {
+    try {
+        const { pool } = require("../config/db");
+        await pool.query({ sql: "SELECT 1", timeout: 3000 });
+        return res.json({ success: true, status: "READY" });
+    } catch {
+        return res.status(503).json({ success: false, status: "NOT_READY" });
+    }
+});
+
 module.exports = router;

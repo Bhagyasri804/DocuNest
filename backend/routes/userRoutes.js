@@ -30,7 +30,7 @@ router.get("/profile", async (req, res, next) => {
 router.put("/profile", async (req, res, next) => {
     try {
         const { name } = req.body;
-        if (!name || !name.trim()) {
+        if (typeof name !== "string" || !name.trim() || name.trim().length > 150) {
             return next(new AppError("Name cannot be empty.", 400));
         }
 
@@ -62,10 +62,13 @@ router.put("/profile", async (req, res, next) => {
 router.put("/password", async (req, res, next) => {
     try {
         const { currentPassword, newPassword } = req.body;
-        if (!currentPassword || !newPassword) {
+        if (typeof currentPassword !== "string" || typeof newPassword !== "string" || !currentPassword || !newPassword || Buffer.byteLength(newPassword) > 72) {
             return next(new AppError("Both current password and new password are required.", 400));
         }
 
+        if (newPassword === currentPassword) {
+            return next(new AppError("Choose a different password.", 400));
+        }
         if (newPassword.length < 8) {
             return next(new AppError("New password must be at least 8 characters long.", 400));
         }
@@ -107,6 +110,7 @@ router.put("/password", async (req, res, next) => {
 // GET /api/users (ADMIN & MANAGER, or any authenticated user for sharing search)
 router.get("/", async (req, res, next) => {
     try {
+        if (req.query.q !== undefined && typeof req.query.q !== "string") return next(new AppError("Invalid search query.", 400));
         const query = req.query.q ? `%${req.query.q.trim()}%` : null;
         let sql = "SELECT id, name, email, role, status, created_at FROM users";
         const params = [];

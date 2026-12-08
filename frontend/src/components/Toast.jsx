@@ -8,6 +8,7 @@ export function Toast({ toast, onClose }) {
 
   return (
     <div
+      role={isError ? "alert" : "status"}
       style={{
         position: "fixed",
         bottom: 24,
@@ -24,13 +25,16 @@ export function Toast({ toast, onClose }) {
         color: isError ? "#991b1b" : "#166534",
         fontSize: "0.9rem",
         fontWeight: 500,
-        maxWidth: 420,
+        maxWidth: "min(420px, calc(100vw - 48px))",
+        overflowWrap: "anywhere",
         animation: "slideInRight 0.25s ease-out",
       }}
     >
       {isError ? <AlertTriangle size={20} color="#dc2626" /> : <CheckCircle2 size={20} color="#16a34a" />}
       <span style={{ flex: 1 }}>{toast.message}</span>
       <button
+        type="button"
+        aria-label="Dismiss notification"
         onClick={onClose}
         style={{
           background: "none",

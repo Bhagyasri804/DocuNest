@@ -17,6 +17,7 @@ export function PasswordInput({ className = "form-input", ...props }) {
         onClick={() => setVisible((current) => !current)}
         aria-label={visible ? "Hide password" : "Show password"}
         aria-pressed={visible}
+        disabled={props.disabled}
       >
         {visible ? <EyeOff size={18} /> : <Eye size={18} />}
       </button>

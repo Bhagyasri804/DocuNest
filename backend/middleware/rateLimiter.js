@@ -18,7 +18,7 @@ function createRateLimiter(options = {}) {
     }, windowMs).unref();
 
     return function rateLimitMiddleware(req, res, next) {
-        const key = req.ip || req.connection.remoteAddress || "global";
+        const key = req.ip || req.socket?.remoteAddress || "global";
         const now = Date.now();
 
         let client = hits.get(key);
@@ -34,6 +34,7 @@ function createRateLimiter(options = {}) {
         res.setHeader("X-RateLimit-Reset", Math.ceil(client.resetTime / 1000));
 
         if (client.count > maxRequests) {
+            res.setHeader("Retry-After", Math.max(1, Math.ceil((client.resetTime - now) / 1000)));
             return next(new AppError(message, 429));
         }
 

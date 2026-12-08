@@ -1,5 +1,6 @@
 
 import React from "react";
+import { formatFileSize } from "../utils/formatFileSize";
 import {
   FileText,
   Download,
@@ -21,11 +22,7 @@ import {
 } from "./icons";
 
 function formatBytes(bytes) {
-  if (!bytes || bytes === 0) return "0 B";
-  const k = 1024;
-  const sizes = ["B", "KB", "MB", "GB"];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
-  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(1))} ${sizes[i]}`;
+  return formatFileSize(bytes);
 }
 
 function formatDate(dateStr) {
@@ -111,7 +108,12 @@ export function DocumentCard({
         </button>
       </div>
 
-      <div className="doc-card-body" onClick={() => onView(doc)}>
+      <div className="doc-card-body" tabIndex={0} aria-label={`Open ${doc.title}`} onKeyDown={(event) => {
+        if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          onView(doc);
+        }
+      }} onClick={() => onView(doc)}>
         <h4 className="doc-title" title={doc.title}>
           <span className="doc-title-text">{doc.title}</span>
 
