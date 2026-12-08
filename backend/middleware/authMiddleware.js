@@ -14,10 +14,10 @@ async function authenticateToken(req, res, next) {
             return next(new AppError("Authentication token is missing.", 401));
         }
 
-        const secret = process.env.JWT_SECRET || "docunest_secret";
+        const secret = process.env.JWT_SECRET;
         let decoded;
         try {
-            decoded = jwt.verify(token, secret);
+            decoded = jwt.verify(token, secret, { algorithms: ["HS256"] });
         } catch (err) {
             if (err.name === "TokenExpiredError") {
                 return next(new AppError("Session has expired. Please log in again.", 401));
