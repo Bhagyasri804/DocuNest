@@ -11,11 +11,11 @@ const { logAudit } = require("../utils/auditLogger");
 const router = express.Router();
 
 function generateToken(user) {
-    const secret = process.env.JWT_SECRET || "docunest_secret";
+    const secret = process.env.JWT_SECRET;
     return jwt.sign(
         { id: user.id, email: user.email, role: user.role, name: user.name },
         secret,
-        { expiresIn: "7d" }
+        { expiresIn: "7d", algorithm: "HS256" }
     );
 }
 
@@ -24,10 +24,10 @@ router.post("/register", authLimiter, async (req, res, next) => {
     try {
         const { name, email, password } = req.body;
 
-        if (!name || !name.trim()) {
+        if (typeof name !== "string" || !name.trim() || name.trim().length > 150) {
             return next(new AppError("Name is required.", 400));
         }
-        if (!email || !email.trim()) {
+        if (typeof email !== "string" || !email.trim() || email.trim().length > 190) {
             return next(new AppError("Email is required.", 400));
         }
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -35,7 +35,7 @@ router.post("/register", authLimiter, async (req, res, next) => {
             return next(new AppError("Please provide a valid email address.", 400));
         }
 
-        if (!password || password.length < 8) {
+        if (typeof password !== "string" || password.length < 8 || Buffer.byteLength(password) > 72) {
             return next(new AppError("Password must be at least 8 characters long.", 400));
         }
         if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) {
@@ -96,10 +96,10 @@ router.post("/login", authLimiter, async (req, res, next) => {
     try {
         const { email, password } = req.body;
 
-        if (!email || !email.trim()) {
+        if (typeof email !== "string" || !email.trim() || email.trim().length > 190) {
             return next(new AppError("Email is required.", 400));
         }
-        if (!password) {
+        if (typeof password !== "string" || !password || Buffer.byteLength(password) > 72) {
             return next(new AppError("Password is required.", 400));
         }
 
