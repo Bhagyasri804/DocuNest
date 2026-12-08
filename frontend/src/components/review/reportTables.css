@@ -1,0 +1,6 @@
+.report-summary { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+.report-summary span { padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; }
+.report-table { overflow-x: auto; }
+.report-table table { width: 100%; border-collapse: collapse; }
+.report-table th, .report-table td { padding: 10px; text-align: left; border-bottom: 1px solid #d1d5db; }
+.report-table button[aria-pressed="true"] { font-weight: bold; text-decoration: underline; }
