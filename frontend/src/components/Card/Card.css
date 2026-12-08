@@ -38,3 +38,8 @@
   border-top: 1px solid #e8ebf0;
   background: #fafbfc;
 }
+
+.card { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .card__body, .card__header, .card__footer { padding: .85rem; }
+}
