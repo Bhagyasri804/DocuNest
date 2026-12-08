@@ -14,7 +14,7 @@ export function Pagination({
   }
 
   const startItem =
-    totalItems > 0 ? (currentPage - 1) * pageSize + 1 : 0;
+    totalItems > 0 ? Math.min((currentPage - 1) * pageSize + 1, totalItems) : 0;
 
   const endItem =
     totalItems > 0
@@ -22,7 +22,7 @@ export function Pagination({
       : 0;
 
   return (
-    <div className="pagination-container">
+    <nav className="pagination-container" aria-label="Document pagination">
       <div className="pagination-info">
         {totalItems !== undefined ? (
           <>
@@ -68,6 +68,6 @@ export function Pagination({
           <ChevronRight size={16} />
         </button>
       </div>
-    </div>
+    </nav>
   );
 }
