@@ -69,8 +69,13 @@ export function VersionModal({ isOpen, doc, currentUser, onClose, onSuccess, onE
     }
   };
 
-  const handleDownloadVersion = (version) => {
-    window.open(api.getVersionDownloadUrl(doc.id, version.id), "_blank");
+  const handleDownloadVersion = async (version) => {
+    try {
+      await api.downloadVersion(doc.id, version.id, version.original_file_name);
+      onSuccess("Version downloaded.");
+    } catch (error) {
+      onError(error.message);
+    }
   };
 
   if (!isOpen) return null;
