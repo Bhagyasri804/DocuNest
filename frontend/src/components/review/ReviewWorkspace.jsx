@@ -1,3 +1,9 @@
+import { NotesPanel } from './NotesPanel';
+import { FavoritesPanel } from './FavoritesPanel';
+import { ActivityPanel } from './ActivityPanel';
+import { OwnersPanel } from './OwnersPanel';
+import { ApprovalReportPanel } from './ApprovalReportPanel';
+import './notes.css';
 import { useState } from 'react';
 import { useReviewSelection } from '../../hooks/useReviewSelection';
 import { ReviewTabs } from './ReviewTabs';
@@ -25,6 +31,11 @@ export function ReviewWorkspace({ userId, documents, onOpen }) {
     <summary>Review workspace</summary>
     {expanded && <><WorkspaceSearch onChange={setActive}/><ReviewTabs active={active} onChange={setActive}/>
       <WorkspaceOverview documents={documents} selection={selection} active={active} onChange={setActive}/>
+      {active==='notes' && <NotesPanel userId={userId} documents={documents} onOpen={onOpen}/>}
+      {active==='favorites' && <FavoritesPanel userId={userId} documents={documents} selection={selection} onOpen={onOpen}/>}
+      {active==='activity' && <ActivityPanel documents={documents} onOpen={onOpen}/>}
+      {active==='owners' && <OwnersPanel documents={documents} onOpen={onOpen}/>}
+      {active==='approvals' && <ApprovalReportPanel documents={documents} onOpen={onOpen}/>}
       {active==='selection' && <SelectionPanel documents={documents} selection={selection}/>}
       {active==='compare' && <ComparisonPanel selected={selection.selected} documents={documents} onOpen={onOpen}/>}
       {active==='tasks' && <TaskPanel key={userId} userId={userId} documents={documents} onOpen={onOpen}/>}
