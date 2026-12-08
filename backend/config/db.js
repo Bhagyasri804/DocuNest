@@ -23,7 +23,8 @@ const pool = mysql.createPool({
     database: process.env.DB_NAME || "docunest_db",
     waitForConnections: true,
     connectionLimit: getIntegerConfig("DB_CONNECTION_LIMIT", 10, 1, 1000),
-    queueLimit: 0,
+    queueLimit: getIntegerConfig("DB_QUEUE_LIMIT", 100, 1, 10000),
+    connectTimeout: getIntegerConfig("DB_CONNECT_TIMEOUT_MS", 10000, 1000, 60000),
 });
 
 async function testDatabaseConnection() {
