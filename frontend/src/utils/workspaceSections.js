@@ -1,4 +1,9 @@
 export const WORKSPACE_SECTIONS = [
+  { id: 'notes', label: 'Notes', group: 'Organize', description: 'Write private document annotations.' },
+  { id: 'favorites', label: 'Favorites', group: 'Organize', description: 'Pin frequently used documents.' },
+  { id: 'activity', label: 'Activity', group: 'Analyze', description: 'Analyze document timestamps.' },
+  { id: 'owners', label: 'Owners', group: 'Analyze', description: 'Review document ownership and storage.' },
+  { id: 'approvals', label: 'Approvals', group: 'Analyze', description: 'Filter and export approval statuses.' },
   { id: 'selection', label: 'Selection', group: 'Organize', description: 'Select documents for other review tools.' },
   { id: 'compare', label: 'Compare', group: 'Organize', description: 'Compare metadata and repeated titles.' },
   { id: 'collections', label: 'Collections', group: 'Organize', description: 'Group personal document references.' },
