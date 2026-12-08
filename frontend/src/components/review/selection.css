@@ -1,0 +1,10 @@
+.review-fieldset { border: 1px solid #dbe3ec; border-radius: 10px; padding: 12px; min-width: 0; }
+.review-fieldset legend { font-weight: 600; padding: 0 6px; }
+.review-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: 8px; max-height: 310px; overflow: auto; }
+.review-check { display: flex; align-items: flex-start; gap: 10px; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer; }
+.review-check input { flex: none; margin-top: 4px; accent-color: #2563eb; }
+.review-check span { min-width: 0; overflow-wrap: anywhere; }
+.review-check small { display: block; color: #64748b; margin-top: 4px; }
+.review-check:focus-within { outline: 2px solid #2563eb; outline-offset: 2px; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+.review-actions > span { margin-right: auto; font-size: .85rem; }
