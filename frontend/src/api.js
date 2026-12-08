@@ -45,11 +45,11 @@ async function request(endpoint, options = {}) {
   // If body is not FormData, default to application/json
   if (options.body && !(options.body instanceof FormData)) {
     headers["Content-Type"] = "application/json";
-    options.body = JSON.stringify(options.body);
+    options = { ...options, body: JSON.stringify(options.body) };
   }
 
   try {
-    const res = await fetch(url, { ...options, headers });
+    const res = await fetch(url, { ...options, headers, signal: options.signal || AbortSignal.timeout(30000) });
     const data = await res.json().catch(() => ({}));
 
     if (!res.ok) {
@@ -67,6 +67,8 @@ async function request(endpoint, options = {}) {
 
     return data;
   } catch (err) {
+    if (err.name === "TimeoutError") throw new Error("The server took too long to respond. Please try again.");
+    if (err instanceof TypeError) throw new Error("Unable to reach DocuNest. Check your connection and try again.");
     throw err;
   }
 }
