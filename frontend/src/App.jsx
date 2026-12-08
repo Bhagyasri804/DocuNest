@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import "./App.css";
 import "./components/workspaceTools.css";
+import { ReviewWorkspace } from './components/review/ReviewWorkspace';
 import { FilterTools } from './components/FilterTools';
 import { DocumentInsights } from './components/DocumentInsights';
 import { ConnectionNotice } from './components/ConnectionNotice';
@@ -331,6 +332,7 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
           {(currentView === 'documents' || currentView === 'dashboard') && <>
             <FilterTools userId={currentUser.id} current={currentFilter} onApply={applyFilter} pageSize={pageSize} onPageSize={size => { setPageSize(size); setCurrentPage(1); }} />
             {!loading && <DocumentInsights documents={documents} onOpen={setActiveDetailDocId} />}
+            <ReviewWorkspace key={currentUser.id} userId={currentUser.id} documents={documents} onOpen={setActiveDetailDocId} />
           </>}
           {/* View: Dashboard */}
           {currentView === "dashboard" && (
