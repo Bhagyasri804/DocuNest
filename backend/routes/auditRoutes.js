@@ -30,6 +30,7 @@ router.get("/", async (req, res, next) => {
             params.push(status);
         }
 
+        if (search !== undefined && typeof search !== "string") return res.status(400).json({ success: false, message: "Invalid search query." });
         if (search && search.trim()) {
             whereSql += " AND (user_email LIKE ? OR action LIKE ? OR details LIKE ?)";
             const term = `%${search.trim()}%`;
