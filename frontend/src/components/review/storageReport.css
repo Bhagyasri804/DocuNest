@@ -1,0 +1,35 @@
+.storage-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+  gap: 8px;
+}
+.storage-summary > div {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid #dbe3ec;
+  border-radius: 8px;
+}
+.storage-summary span { font-size: .8rem; color: #526174; }
+.storage-summary strong { font-size: 1.25rem; }
+.storage-groups { display: grid; gap: 8px; margin: 12px 0; }
+.storage-groups button {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  text-align: left;
+  background: white;
+  color: inherit;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+.storage-groups button[aria-pressed=true] { background: #eff6ff; border-color: #2563eb; }
+.storage-groups button span { display: grid; gap: 4px; overflow-wrap: anywhere; }
+.storage-groups progress { width: 100%; }
+.storage-files { padding-left: 22px; }
+.storage-files li { padding: 8px 0; border-bottom: 1px solid #e2e8f0; }
+.storage-files small { display: block; margin-top: 4px; color: #526174; }
+.storage-files button { text-align: left; overflow-wrap: anywhere; }
