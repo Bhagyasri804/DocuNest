@@ -1,0 +1,24 @@
+.grouped-review-tabs { display: grid; gap: 10px; }
+.workspace-tab-group { display: grid; gap: 5px; }
+.workspace-tab-group > span { font-size: .75rem; font-weight: 700; color: #526174; text-transform: uppercase; }
+.workspace-tab-group > div { display: flex; flex-wrap: wrap; gap: 4px; }
+.workspace-overview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid #dbe3ec;
+  border-radius: 8px;
+}
+.workspace-overview p { margin: 4px 0 0; color: #526174; font-size: .85rem; }
+.workspace-context { display: flex; align-items: center; gap: 8px; font-size: .85rem; }
+.workspace-search { margin-top: 12px; }
+.workspace-search label { display: grid; gap: 5px; font-size: .85rem; font-weight: 600; }
+.workspace-search input { padding: 9px; border: 1px solid #cbd5e1; border-radius: 6px; color: #243247; background: white; font: inherit; }
+.workspace-search-results { display: grid; gap: 5px; margin-top: 6px; }
+.workspace-search-results button { display: grid; gap: 4px; text-align: left; padding: 9px; border: 1px solid #dbe3ec; background: white; color: inherit; border-radius: 6px; }
+.workspace-search-results small { color: #526174; }
+@media (max-width: 600px) { .workspace-tab-group > div > button { flex: 1 1 auto; } }
