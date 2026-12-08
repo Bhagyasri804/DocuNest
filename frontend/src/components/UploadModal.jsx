@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Upload, X, AlertTriangle, FileText } from "./icons";
+import { validateFile } from "../utils/fileValidation";
 import { api } from "../api";
 import { formatFileSize } from "../utils/formatFileSize";
 
@@ -18,6 +19,8 @@ export function UploadModal({ isOpen, onClose, categories = [], onSuccess, onErr
   const handleFileChange = (e) => {
     const selected = e.target.files[0];
     if (selected) {
+      const error = validateFile(selected);
+      if (error) { onError(error); return; }
       setFile(selected);
       if (!title) {
         setTitle(selected.name.replace(/\.[^/.]+$/, ""));
@@ -41,6 +44,8 @@ export function UploadModal({ isOpen, onClose, categories = [], onSuccess, onErr
     setDragActive(false);
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       const selected = e.dataTransfer.files[0];
+      const error = validateFile(selected);
+      if (error) { onError(error); return; }
       setFile(selected);
       if (!title) {
         setTitle(selected.name.replace(/\.[^/.]+$/, ""));
@@ -67,6 +72,7 @@ export function UploadModal({ isOpen, onClose, categories = [], onSuccess, onErr
 
       const res = await api.uploadDocument(formData);
       onSuccess(res.message || "Document uploaded successfully!");
+      setFile(null); setTitle(""); setDescription(""); setTags(""); setExpiryDate(""); setCategory("General");
       onClose();
     } catch (err) {
       onError(err.message || "Failed to upload document.");

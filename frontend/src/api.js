@@ -1,3 +1,4 @@
+import { downloadFile } from "./utils/downloadFile";
 import { API_BASE_URL } from "./config/apiConfig";
 
 function getToken() {
@@ -90,7 +91,7 @@ export const api = {
 
   // Documents
   getDocuments: (params = {}) => {
-    const query = new URLSearchParams(params).toString();
+    const query = new URLSearchParams(Object.entries(params).filter(([, value]) => value !== undefined && value !== null && value !== "")).toString();
     return request(`/documents${query ? `?${query}` : ""}`);
   },
   searchDocuments: (params = {}) => {
@@ -104,6 +105,8 @@ export const api = {
   updateDocument: (id, data) => request(`/documents/${id}`, { method: "PUT", body: data }),
   deleteDocument: (id) => request(`/documents/${id}`, { method: "DELETE" }),
   toggleFavorite: (id) => request(`/documents/${id}/favorite`, { method: "POST" }),
+  downloadDocument: (id, name, signal) => downloadFile(`${API_BASE_URL}/documents/${id}/download`, getToken(), name, signal),
+  downloadVersion: (id, versionId, name) => downloadFile(`${API_BASE_URL}/versions/${id}/${versionId}/download`, getToken(), name),
   getDownloadUrl: (id) => `${API_BASE_URL}/documents/${id}/download`,
 
   // Document Approvals Workflow
