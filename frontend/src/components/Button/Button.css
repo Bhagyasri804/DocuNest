@@ -107,3 +107,10 @@
     animation-duration: 1.8s;
   }
 }
+
+@media (pointer: coarse) {
+  .button { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button__spinner { animation: none; }
+}

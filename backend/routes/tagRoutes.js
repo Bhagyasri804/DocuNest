@@ -24,7 +24,7 @@ router.get("/", async (req, res, next) => {
 router.post("/", async (req, res, next) => {
     try {
         const { name } = req.body;
-        if (!name || !name.trim()) {
+        if (typeof name !== "string" || !name.trim() || name.trim().length > 100) {
             return next(new AppError("Tag name is required.", 400));
         }
 

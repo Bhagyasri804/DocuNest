@@ -18,10 +18,16 @@ app.use(cors({
     origin: true,
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"]
+    allowedHeaders: ["Content-Type", "Authorization"],
+    exposedHeaders: ["X-Request-Id", "Retry-After", "Content-Disposition"]
 }));
 
 app.use(requestLogger);
+app.disable("x-powered-by");
+app.use((req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    next();
+});
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

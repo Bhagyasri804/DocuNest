@@ -24,7 +24,7 @@ router.get("/", async (req, res, next) => {
 router.post("/", authorizeRoles("ADMIN", "MANAGER"), async (req, res, next) => {
     try {
         const { name, description, color } = req.body;
-        if (!name || !name.trim()) {
+        if (typeof name !== "string" || !name.trim() || name.trim().length > 100 || (color && !/^#[0-9a-f]{6}$/i.test(color))) {
             return next(new AppError("Category name is required.", 400));
         }
 
@@ -55,7 +55,7 @@ router.put("/:id", authorizeRoles("ADMIN", "MANAGER"), async (req, res, next) =>
         const id = Number(req.params.id);
         const { name, description, color } = req.body;
 
-        if (!name || !name.trim()) {
+        if (typeof name !== "string" || !name.trim() || name.trim().length > 100 || (color && !/^#[0-9a-f]{6}$/i.test(color))) {
             return next(new AppError("Category name is required.", 400));
         }
 
@@ -86,7 +86,8 @@ router.put("/:id", authorizeRoles("ADMIN", "MANAGER"), async (req, res, next) =>
 router.delete("/:id", authorizeRoles("ADMIN"), async (req, res, next) => {
     try {
         const id = Number(req.params.id);
-        await pool.query("DELETE FROM categories WHERE id = ?", [id]);
+        const [result] = await pool.query("DELETE FROM categories WHERE id = ? AND NOT EXISTS (SELECT 1 FROM documents WHERE documents.category = categories.name)", [id]);
+        if (!result.affectedRows) return next(new AppError("Category not found or still used by documents.", 409));
         return res.json(successResponse("Category deleted successfully."));
     } catch (err) {
         next(err);

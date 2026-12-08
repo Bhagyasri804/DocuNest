@@ -1,5 +1,12 @@
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import "./App.css";
+import "./components/workspaceTools.css";
+import { ReviewWorkspace } from './components/review/ReviewWorkspace';
+import { FilterTools } from './components/FilterTools';
+import { DocumentInsights } from './components/DocumentInsights';
+import { ConnectionNotice } from './components/ConnectionNotice';
+import { EditDocumentModal } from './components/EditDocumentModal';
+import { useDebouncedValue } from './hooks/useDebouncedValue';
 import {
   Search,
   FolderOpen,
@@ -45,6 +52,11 @@ import { RegisterPage } from "./pages/RegisterPage";
 function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const [uploadOpen, setUploadOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const requestSequence = useRef(0);
+  const [pageSize, setPageSize] = useState(12);
   const [currentView, setCurrentView] = useState("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -95,44 +107,16 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
   const [sortOrder, setSortOrder] = useState("newest");
 
 
-  const sortedDocuments = useMemo(() => {
-    return documents
-      .map((document, index) => ({
-        document,
-        index,
-        timestamp: Date.parse(document.created_at),
-      }))
-      .sort((a, b) => {
-        if (sortOrder === "name-asc") {
-          const nameA = (a.document.title || "").toLowerCase();
-          const nameB = (b.document.title || "").toLowerCase();
-          return nameA.localeCompare(nameB);
-        }
-
-        if (sortOrder === "name-desc") {
-          const nameA = (a.document.title || "").toLowerCase();
-          const nameB = (b.document.title || "").toLowerCase();
-          return nameB.localeCompare(nameA);
-        }
-
-        const aHasValidDate = Number.isFinite(a.timestamp);
-        const bHasValidDate = Number.isFinite(b.timestamp);
-
-        if (aHasValidDate !== bHasValidDate) {
-          return aHasValidDate ? -1 : 1;
-        }
-
-        if (!aHasValidDate || a.timestamp === b.timestamp) {
-          return a.index - b.index;
-        }
-
-        return sortOrder === "newest"
-          ? b.timestamp - a.timestamp
-          : a.timestamp - b.timestamp;
-      })
-      .map(({ document }) => document);
-  }, [documents, sortOrder]);
-
+  const sortedDocuments = documents;
+  const debouncedSearch = useDebouncedValue(searchQuery);
+  const currentFilter = { search: searchQuery, category: selectedCategory, favorite: onlyFavorites, sort: sortOrder };
+  const applyFilter = filter => {
+    setSearchQuery(filter.search);
+    setSelectedCategory(filter.category);
+    setOnlyFavorites(filter.favorite);
+    setSortOrder(filter.sort);
+    setCurrentPage(1);
+  };
 
   // Approval modal state
   const [approvalModalDoc, setApprovalModalDoc] = useState(null);
@@ -171,7 +155,7 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
     } else if (currentView === "shared") {
       loadSharedWithMe();
     }
-  }, [currentView, searchQuery, selectedCategory, onlyFavorites, currentPage]);
+  }, [currentView, debouncedSearch, selectedCategory, onlyFavorites, currentPage, sortOrder, pageSize]);
 
   const loadPendingCount = async () => {
     if (currentUser?.role === "MANAGER" || currentUser?.role === "ADMIN") {
@@ -203,23 +187,26 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
   };
 
   const loadDocuments = async () => {
+    const sequence = ++requestSequence.current;
     setLoading(true);
     try {
       const res = await api.getDocuments({
         page: currentPage,
-        limit: 12,
-        search: searchQuery,
+        limit: pageSize,
+        sort: sortOrder,
+        search: debouncedSearch,
         category: selectedCategory,
         favorite: onlyFavorites ? "true" : undefined
       });
+      if (sequence !== requestSequence.current) return;
       setDocuments(res.data || []);
-      setCurrentPage(res.currentPage || 1);
+      setCurrentPage(Math.min(res.currentPage || 1, res.totalPages || 1));
       setTotalPages(res.totalPages || 1);
       setTotalItems(res.totalItems || 0);
     } catch (err) {
-      showError(err.message || "Failed to load documents.");
+      if (sequence === requestSequence.current) showError(err.message || "Failed to load documents.");
     } finally {
-      setLoading(false);
+      if (sequence === requestSequence.current) setLoading(false);
     }
   };
 
@@ -246,8 +233,9 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
     }
   };
 
-  const handleDownload = (doc) => {
-    window.open(api.getDownloadUrl(doc.id), "_blank");
+  const handleDownload = async (doc) => {
+    try { await api.downloadDocument(doc.id, doc.original_file_name || doc.title); showSuccess('Document downloaded.'); }
+    catch (error) { showError(error.message); }
   };
 
   const handleCopyDocumentName = async (doc) => {
@@ -340,6 +328,12 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
         />
 
         <main className="workspace-main">
+          <ConnectionNotice onRetry={() => currentView === 'shared' ? loadSharedWithMe() : loadDocuments()} />
+          {(currentView === 'documents' || currentView === 'dashboard') && <>
+            <FilterTools userId={currentUser.id} current={currentFilter} onApply={applyFilter} pageSize={pageSize} onPageSize={size => { setPageSize(size); setCurrentPage(1); }} />
+            {!loading && <DocumentInsights documents={documents} onOpen={setActiveDetailDocId} />}
+            <ReviewWorkspace key={currentUser.id} userId={currentUser.id} documents={documents} onOpen={setActiveDetailDocId} />
+          </>}
           {/* View: Dashboard */}
           {currentView === "dashboard" && (
             <div className="view-container">
@@ -407,10 +401,13 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
                     id="dashboard-sort-order"
                     className="form-select form-select-sm"
                     value={sortOrder}
-                    onChange={(e) => setSortOrder(e.target.value)}
+                    onChange={(e) => { setSortOrder(e.target.value); setCurrentPage(1); }}
                   >
                     <option value="newest">Newest First</option>
 <option value="oldest">Oldest First</option>
+                    <option value="size-asc">Smallest First</option>
+                    <option value="size-desc">Largest First</option>
+                    <option value="updated">Recently Updated</option>
 <option value="name-asc">Name A–Z</option>
 <option value="name-desc">Name Z–A</option>
                   </select>
@@ -421,7 +418,8 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
                     className={`cat-chip ${selectedCategory === "All" ? "active" : ""}`}
                     onClick={() => { setSelectedCategory("All"); setCurrentPage(1); }}
                   >
-                     </button>
+                    All
+                  </button>
 {categories.length > 0 ? (
   categories.map((c) => (
     <button
@@ -441,15 +439,6 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
   </span>
 )}
 
-                    <button
-                      key={c.id || c.name}
-                      className={`cat-chip ${selectedCategory === c.name ? "active" : ""}`}
-                      onClick={() => { setSelectedCategory(c.name); setCurrentPage(1); }}
-                    >
-                      {c.name}
-                    </button>
-
-                  ))}
                   <button
                     className={`cat-chip cat-fav-chip ${onlyFavorites ? "active" : ""}`}
                     onClick={() => { setOnlyFavorites(!onlyFavorites); setCurrentPage(1); }}
@@ -510,7 +499,7 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
   currentPage={currentPage}
   totalPages={totalPages}
   totalItems={totalItems}
-  pageSize={12}
+  pageSize={pageSize}
   onPageChange={(page) => setCurrentPage(page)}
 />
                 </>
@@ -559,10 +548,13 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
                     id="documents-sort-order"
                     className="form-select form-select-sm"
                     value={sortOrder}
-                    onChange={(e) => setSortOrder(e.target.value)}
+                    onChange={(e) => { setSortOrder(e.target.value); setCurrentPage(1); }}
                   >
                     <option value="newest">Newest First</option>
                     <option value="oldest">Oldest First</option>
+                    <option value="size-asc">Smallest First</option>
+                    <option value="size-desc">Largest First</option>
+                    <option value="updated">Recently Updated</option>
                   </select>
                 </div>
                 <div className="filter-select-wrap">
@@ -620,7 +612,7 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
   currentPage={currentPage}
   totalPages={totalPages}
   totalItems={totalItems}
-  pageSize={12}
+  pageSize={pageSize}
   onPageChange={(page) => setCurrentPage(page)}
 />
                 </>
@@ -701,6 +693,7 @@ function AuthenticatedWorkspace({ currentUser, onUserChange, onLogout }) {
       </div>
 
       {/* Modals */}
+      {editDoc && <EditDocumentModal key={editDoc.id} doc={editDoc} categories={categories} onClose={() => setEditDoc(null)} onSaved={() => { showSuccess('Document updated.'); loadDocuments(); }} onError={showError} />}
       <UploadModal
         isOpen={uploadOpen}
         onClose={() => setUploadOpen(false)}
@@ -808,6 +801,7 @@ export default function App() {
     }
     setToken(null);
     setCurrentUser(null);
+    localStorage.removeItem("docunest_user");
     window.location.href = "/login";
   };
 

@@ -48,8 +48,9 @@ export function Link({ to, children, className = "", onClick, ...props }) {
   const { navigate } = useContext(NavigationContext);
 
   const handleClick = (e) => {
-    e.preventDefault();
     if (onClick) onClick(e);
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (props.target && props.target !== "_self")) return;
+    e.preventDefault();
     navigate(to);
   };
 

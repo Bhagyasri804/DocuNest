@@ -47,6 +47,7 @@ function errorMiddleware(error, req, res, next) {
         success: false,
         status: "error",
         message,
+        requestId: req.id || req.requestId || undefined,
     };
 
     if (error.path && statusCode === 404) {

@@ -1,3 +1,4 @@
+import { downloadFile } from "./utils/downloadFile";
 import { API_BASE_URL } from "./config/apiConfig";
 
 function getToken() {
@@ -45,11 +46,11 @@ async function request(endpoint, options = {}) {
   // If body is not FormData, default to application/json
   if (options.body && !(options.body instanceof FormData)) {
     headers["Content-Type"] = "application/json";
-    options.body = JSON.stringify(options.body);
+    options = { ...options, body: JSON.stringify(options.body) };
   }
 
   try {
-    const res = await fetch(url, { ...options, headers });
+    const res = await fetch(url, { ...options, headers, signal: options.signal || AbortSignal.timeout(30000) });
     const data = await res.json().catch(() => ({}));
 
     if (!res.ok) {
@@ -67,6 +68,8 @@ async function request(endpoint, options = {}) {
 
     return data;
   } catch (err) {
+    if (err.name === "TimeoutError") throw new Error("The server took too long to respond. Please try again.");
+    if (err instanceof TypeError) throw new Error("Unable to reach DocuNest. Check your connection and try again.");
     throw err;
   }
 }
@@ -88,7 +91,7 @@ export const api = {
 
   // Documents
   getDocuments: (params = {}) => {
-    const query = new URLSearchParams(params).toString();
+    const query = new URLSearchParams(Object.entries(params).filter(([, value]) => value !== undefined && value !== null && value !== "")).toString();
     return request(`/documents${query ? `?${query}` : ""}`);
   },
   searchDocuments: (params = {}) => {
@@ -102,6 +105,8 @@ export const api = {
   updateDocument: (id, data) => request(`/documents/${id}`, { method: "PUT", body: data }),
   deleteDocument: (id) => request(`/documents/${id}`, { method: "DELETE" }),
   toggleFavorite: (id) => request(`/documents/${id}/favorite`, { method: "POST" }),
+  downloadDocument: (id, name, signal) => downloadFile(`${API_BASE_URL}/documents/${id}/download`, getToken(), name, signal),
+  downloadVersion: (id, versionId, name) => downloadFile(`${API_BASE_URL}/versions/${id}/${versionId}/download`, getToken(), name),
   getDownloadUrl: (id) => `${API_BASE_URL}/documents/${id}/download`,
 
   // Document Approvals Workflow
