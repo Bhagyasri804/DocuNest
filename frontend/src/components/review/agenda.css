@@ -1,0 +1,6 @@
+.review-agenda { display: grid; gap: 12px; }
+.review-agenda section { border-left: 3px solid #93c5fd; padding-left: 12px; }
+.review-agenda h4 { margin: 0 0 8px; font-size: .95rem; }
+.review-agenda .review-items li { grid-template-columns: minmax(0,1fr) auto; }
+.review-agenda .review-items small { grid-column: 1/-1; }
+@media (max-width: 520px) { .review-agenda .review-items li { grid-template-columns: 1fr; } }
