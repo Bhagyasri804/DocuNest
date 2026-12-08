@@ -9,6 +9,8 @@ const { successResponse, paginationResponse } = require("../utils/apiResponse");
 const { authenticateToken } = require("../middleware/authMiddleware");
 const { logAudit, logActivity } = require("../utils/auditLogger");
 
+const { requireDocumentAccess } = require("../utils/documentAccess");
+const { documentQuery } = require("../utils/documentQuery");
 const router = express.Router();
 router.use(authenticateToken);
 
@@ -80,9 +82,7 @@ async function getDocumentPermission(documentId, user) {
 // GET /api/documents (List documents owned by user or shared with user)
 router.get("/", async (req, res, next) => {
     try {
-        const page = Math.max(1, parseInt(req.query.page) || 1);
-        const limit = Math.max(1, Math.min(100, parseInt(req.query.limit) || 10));
-        const offset = (page - 1) * limit;
+        const { page, limit, offset, order } = documentQuery(req.query);
 
         const category = req.query.category;
         const search = req.query.search;
@@ -136,7 +136,7 @@ router.get("/", async (req, res, next) => {
             JOIN users u ON u.id = d.user_id
             LEFT JOIN document_shares ds ON ds.document_id = d.id AND ds.shared_with = ?
             ${whereClause}
-            ORDER BY d.updated_at DESC
+            ORDER BY ${order}
             LIMIT ? OFFSET ?
         `;
         const dataParams = [req.user.role, req.user.id, req.user.id, ...params, limit, offset];
@@ -549,10 +549,7 @@ router.get("/:id/download", async (req, res, next) => {
         const permission = await getDocumentPermission(id, req.user);
 
         if (!permission || permission === "VIEW") {
-            // Note: 'VIEW' does not grant download if restricted, but let's check
-            if (permission === "VIEW") {
-                return next(new AppError("You only have read-only view permission for this document.", 403));
-            }
+            return next(new AppError("You do not have permission to download this document.", 403));
         }
 
         const [rows] = await pool.query("SELECT file_name, original_file_name, mime_type FROM documents WHERE id = ?", [id]);
@@ -592,6 +589,7 @@ router.get("/:id/download", async (req, res, next) => {
 router.post("/:id/favorite", async (req, res, next) => {
     try {
         const id = Number(req.params.id);
+        await requireDocumentAccess(id, req.user, ["OWNER", "ADMIN"]);
         const [doc] = await pool.query("SELECT is_favorite FROM documents WHERE id = ?", [id]);
         if (doc.length === 0) {
             return next(new AppError("Document not found.", 404));
