@@ -3,7 +3,7 @@ class AppError extends Error {
         super(message);
 
         this.name = "AppError";
-        this.statusCode = statusCode;
+        this.statusCode = Number.isInteger(statusCode) && statusCode >= 400 && statusCode <= 599 ? statusCode : 500;
         this.isOperational = isOperational;
 
         Error.captureStackTrace?.(this, this.constructor);
