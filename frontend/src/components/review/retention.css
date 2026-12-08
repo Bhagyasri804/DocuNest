@@ -1,0 +1,31 @@
+.retention-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 8px;
+}
+.retention-counts button {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  text-transform: capitalize;
+}
+.retention-counts button[aria-pressed=true] { border-color: #2563eb; background: #eff6ff; }
+.retention-counts strong { font-size: 1.4rem; }
+.retention-scroll { overflow-x: auto; margin: 12px 0; }
+.retention-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+.retention-table th, .retention-table td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+.retention-table small { display: block; color: #64748b; margin-top: 5px; }
+.retention-table button { text-align: left; overflow-wrap: anywhere; }
+.retention-expired { color: #991b1b; }
+.retention-soon { color: #92400e; }
+.retention-later { color: #166534; }
+.retention-missing { color: #475569; }
