@@ -1,0 +1,10 @@
+.extra-review form { display: grid; gap: 12px; margin: 12px 0; }
+.extra-review label { display: grid; gap: 5px; }
+.extra-review textarea { width: 100%; resize: vertical; padding: 10px; font: inherit; }
+.extra-list { list-style: none; padding: 0; display: grid; gap: 10px; }
+.extra-list li { border: 1px solid #d1d5db; border-radius: 8px; padding: 12px; min-width: 0; overflow-wrap: anywhere; }
+.note-body { white-space: pre-wrap; }
+.extra-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.extra-actions button { padding: 7px 10px; cursor: pointer; }
+.extra-actions input { min-width: 0; max-width: 100%; }
+.extra-review :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
