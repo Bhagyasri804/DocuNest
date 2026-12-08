@@ -1,0 +1,19 @@
+.workspace-tool { margin: 14px 0; padding: 16px; border: 1px solid #dbe2ea; border-radius: 10px; background: #fff; color: #243247; }
+.workspace-tool summary { cursor: pointer; font-weight: 650; padding: 4px; }
+.workspace-tool h3, .workspace-tool h4 { margin: 12px 0 8px; }
+.workspace-tool p { margin: 10px 0; font-size: .9rem; }
+.tool-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0; }
+.tool-row label { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.workspace-tool input, .workspace-tool select { max-width: 100%; min-height: 40px; padding: 8px; border: 1px solid #bac7d5; border-radius: 6px; background: #fff; color: #243247; }
+.tool-list { list-style: none; padding: 0; margin: 0; }
+.tool-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #e6ebf0; overflow-wrap: anywhere; }
+.tool-list progress { flex: 1; max-width: 40%; accent-color: #2563eb; }
+.filter-summary { display: block; font-size: .8rem; color: #52647a; }
+.tool-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); gap: 10px; margin: 14px 0; }
+.tool-metrics div { padding: 12px; border-radius: 8px; background: #f0f5fa; display: grid; gap: 6px; }
+.tool-metrics span { font-size: .8rem; color: #52647a; }
+.tool-metrics strong { font-size: 1.2rem; }
+.connection-notice { background: #fff5df; }
+.connection-notice button { margin-left: 10px; }
+.workspace-tool :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+@media(max-width: 600px) { .workspace-tool { padding: 12px; } .tool-row { align-items: stretch; } .tool-list li { flex-wrap: wrap; } .tool-row input { width: 100%; } }
