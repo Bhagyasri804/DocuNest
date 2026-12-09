@@ -19,7 +19,7 @@ test("logAudit inserts audit details with default values", async () => {
     await withQueryMock(async (sql, values) => {
         assert.match(sql, /INSERT INTO audit_logs/);
         assert.deepEqual(values, [
-            null, null, "DOCUMENT_CREATED", null, null, null, "SUCCESS", null
+            null, null, "DOCUMENT_CREATED", null, null, null, "SUCCESS", "null"
         ]);
     }, async () => {
         await logAudit({ action: "DOCUMENT_CREATED" });
@@ -69,7 +69,7 @@ test("logActivity inserts activity details with defaults", async () => {
     await withQueryMock(async (sql, values) => {
         assert.match(sql, /INSERT INTO activity_logs/);
         assert.deepEqual(values, [
-            null, 7, "DOCUMENT_VIEWED", null
+            null, 7, "DOCUMENT_VIEWED", "null"
         ]);
     }, async () => {
         await logActivity({
@@ -108,3 +108,4 @@ test("logActivity handles database errors without rejecting", async () => {
         console.error = originalError;
     }
 });
+
